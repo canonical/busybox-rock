@@ -19,7 +19,8 @@ parts:
     plugin: nil
 
     stage-packages:
-      - base-files_chisel
+      # TODO: Uncomment once https://github.com/canonical/chisel/issues/305 is fixed
+      # - base-files_chisel
       - base-files_release-info
       - busybox_bins
 
