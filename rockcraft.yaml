@@ -1,7 +1,6 @@
 name: busybox
 base: bare
-# TODO: Update once 26.10 is stabilized
-build-base: devel
+build-base: ubuntu@26.10
 version: "1.38" # just for humans. Semantic versioning is recommended
 summary: A BusyBox rock
 description: |
@@ -19,18 +18,10 @@ parts:
   busybox:
     plugin: nil
 
-    # TODO: Uncomment once 26.10 is stabilized
-    # stage-packages:
-    #   - base-files_chisel
-    #   - base-files_release-info
-    #   - busybox_bins
-
-    # TODO: Remove once 26.10 is stabilized
-    override-build: |
-      craftctl default
-      chisel cut --release ubuntu-26.10 --root ${CRAFT_PART_INSTALL} \
-        base-files_release-info \
-        busybox_bins
+    stage-packages:
+      - base-files_chisel
+      - base-files_release-info
+      - busybox_bins
 
     override-prime: |
       craftctl default
